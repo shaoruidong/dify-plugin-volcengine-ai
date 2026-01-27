@@ -7,46 +7,46 @@ identity:
     pt_BR: JimengVGFMT2VL30Pro
 description:
   human:
-    en_US: Jimeng AI Video Generation 3.0 Pro supports text-to-video and image-to-video modes. Choose ONE mode - either provide text prompt OR upload/provide image.
-    zh_Hans: 即梦AI-视频生成3.0 Pro支持文生视频和图生视频两种模式。只能选择一种模式 - 填写文本提示词 或 上传/提供图片。
-    pt_BR: Jimeng AI Video Generation 3.0 Pro suporta modos de texto para vídeo e imagem para vídeo. Escolha UM modo - forneça prompt de texto OU faça upload/forneça imagem.
-  llm: Jimeng AI Video Generation 3.0 Pro supports text-to-video and image-to-video modes. Choose ONE mode only.
+    en_US: Jimeng AI Video Generation 3.0 Pro supports text-to-video and image-to-video modes. You can use text prompt alone, or combine it with an image for better control.
+    zh_Hans: 即梦AI-视频生成3.0 Pro支持文生视频和图生视频两种模式。可以单独使用文本提示词，也可以结合图片使用以获得更好的控制效果。
+    pt_BR: Jimeng AI Video Generation 3.0 Pro suporta modos de texto para vídeo e imagem para vídeo. Você pode usar apenas prompt de texto ou combiná-lo com uma imagem para melhor controle.
+  llm: Jimeng AI Video Generation 3.0 Pro supports text-to-video and image-to-video modes. Text prompt can be used alone or combined with image.
 parameters:
   - name: prompt
     type: string
     required: false
     label:
-      en_US: 📝 Text Prompt (Text-to-Video)
-      zh_Hans: 📝 文本提示词(文生视频)
-      pt_BR: 📝 Prompt de Texto (Texto para Vídeo)
+      en_US: 📝 Text Prompt
+      zh_Hans: 📝 文本提示词
+      pt_BR: 📝 Prompt de Texto
     human_description:
       en_US: |
-        **Text-to-Video Mode**: Describe the video content you want to generate.
+        Describe the video content you want to generate.
         
-        ⚠️ **IMPORTANT - Choose ONE mode only**:
-        • Fill this field = Text-to-Video mode
-        • OR use image parameters below = Image-to-Video mode
+        **Usage**:
+        • Use alone for text-to-video generation
+        • Combine with image for image-to-video with text guidance
         
         Supports Chinese and English, max 400 characters.
         Example: "A cute cat playing in a garden, sunny day, camera slowly zooming in"
       zh_Hans: |
-        **文生视频模式**: 描述想要生成的视频内容。
+        描述想要生成的视频内容。
         
-        ⚠️ **重要 - 只能选择一种模式**:
-        • 填写此字段 = 文生视频模式
-        • 或使用下方图片参数 = 图生视频模式
+        **使用方式**:
+        • 单独使用：文生视频
+        • 配合图片：图生视频+文本引导
         
         支持中英文,最多400字。
         示例: "一只可爱的小猫在花园里玩耍,阳光明媚,镜头缓慢推进"
       pt_BR: |
-        **Modo Texto para Vídeo**: Descreva o conteúdo do vídeo que deseja gerar.
+        Descreva o conteúdo do vídeo que deseja gerar.
         
-        ⚠️ **IMPORTANTE - Escolha APENAS UM modo**:
-        • Preencha este campo = Modo Texto para Vídeo
-        • OU use parâmetros de imagem abaixo = Modo Imagem para Vídeo
+        **Uso**:
+        • Use sozinho para geração de texto para vídeo
+        • Combine com imagem para imagem para vídeo com orientação de texto
         
         Suporta chinês e inglês, máximo 400 caracteres.
-    llm_description: Text-to-Video mode - Describe video content. Cannot be used with image parameters.
+    llm_description: Text prompt for video generation. Can be used alone or with image parameters.
     form: llm
     
   - name: binary_data_base64_str
@@ -60,31 +60,28 @@ parameters:
       en_US: |
         **Image-to-Video Mode**: First frame image in Base64 format.
         
-        ⚠️ **IMPORTANT - Choose ONE mode only**:
-        • Fill this field = Image-to-Video (Base64)
-        • OR use prompt above = Text-to-Video
-        • OR use image_url/image_file below = Image-to-Video (URL/File)
+        ⚠️ **Image parameters are mutually exclusive**:
+        • Choose only ONE: binary_data_base64_str OR image_url OR image_file
+        • Can be combined with text prompt for better guidance
         
         Format: JPEG, PNG | Max: 4.7MB | Resolution: up to 4096×4096
       zh_Hans: |
         **图生视频模式**: 首帧图片的Base64编码。
         
-        ⚠️ **重要 - 只能选择一种模式**:
-        • 填写此字段 = 图生视频(Base64方式)
-        • 或使用上方prompt = 文生视频
-        • 或使用下方image_url/image_file = 图生视频(URL/文件方式)
+        ⚠️ **图片参数互斥**:
+        • 只能选一种: binary_data_base64_str 或 image_url 或 image_file
+        • 可以配合文本提示词使用以获得更好的引导效果
         
         格式: JPEG、PNG | 最大: 4.7MB | 分辨率: 最高4096×4096
       pt_BR: |
         **Modo Imagem para Vídeo**: Imagem do primeiro quadro em formato Base64.
         
-        ⚠️ **IMPORTANTE - Escolha APENAS UM modo**:
-        • Preencha este campo = Imagem para Vídeo (Base64)
-        • OU use prompt acima = Texto para Vídeo
-        • OU use image_url/image_file abaixo = Imagem para Vídeo (URL/Arquivo)
+        ⚠️ **Parâmetros de imagem são mutuamente exclusivos**:
+        • Escolha apenas UM: binary_data_base64_str OU image_url OU image_file
+        • Pode ser combinado com prompt de texto para melhor orientação
         
         Formato: JPEG, PNG | Máximo: 4.7MB | Resolução: até 4096×4096
-    llm_description: Image-to-Video mode - First frame image in Base64. Cannot be used with prompt or other image parameters.
+    llm_description: Image-to-Video mode - First frame image in Base64. Only one image parameter allowed. Can be combined with prompt.
     form: llm
     
   - name: image_url
@@ -98,33 +95,30 @@ parameters:
       en_US: |
         **Image-to-Video Mode**: First frame image URL (must start with http:// or https://).
         
-        ⚠️ **IMPORTANT - Choose ONE mode only**:
-        • Fill this field = Image-to-Video (URL)
-        • OR use prompt above = Text-to-Video
-        • OR use binary_data_base64_str/image_file = Image-to-Video (Base64/File)
+        ⚠️ **Image parameters are mutually exclusive**:
+        • Choose only ONE: image_url OR binary_data_base64_str OR image_file
+        • Can be combined with text prompt for better guidance
         
         Format: JPEG, PNG | Max: 4.7MB | Resolution: up to 4096×4096
         Example: https://example.com/image.jpg
       zh_Hans: |
         **图生视频模式**: 首帧图片的URL地址(必须以http://或https://开头)。
         
-        ⚠️ **重要 - 只能选择一种模式**:
-        • 填写此字段 = 图生视频(URL方式)
-        • 或使用上方prompt = 文生视频
-        • 或使用binary_data_base64_str/image_file = 图生视频(Base64/文件方式)
+        ⚠️ **图片参数互斥**:
+        • 只能选一种: image_url 或 binary_data_base64_str 或 image_file
+        • 可以配合文本提示词使用以获得更好的引导效果
         
         格式: JPEG、PNG | 最大: 4.7MB | 分辨率: 最高4096×4096
         示例: https://example.com/image.jpg
       pt_BR: |
         **Modo Imagem para Vídeo**: URL da imagem do primeiro quadro (deve começar com http:// ou https://).
         
-        ⚠️ **IMPORTANTE - Escolha APENAS UM modo**:
-        • Preencha este campo = Imagem para Vídeo (URL)
-        • OU use prompt acima = Texto para Vídeo
-        • OU use binary_data_base64_str/image_file = Imagem para Vídeo (Base64/Arquivo)
+        ⚠️ **Parâmetros de imagem são mutuamente exclusivos**:
+        • Escolha apenas UM: image_url OU binary_data_base64_str OU image_file
+        • Pode ser combinado com prompt de texto para melhor orientação
         
         Formato: JPEG, PNG | Máximo: 4.7MB | Resolução: até 4096×4096
-    llm_description: Image-to-Video mode - First frame image URL. Cannot be used with prompt or other image parameters.
+    llm_description: Image-to-Video mode - First frame image URL. Only one image parameter allowed. Can be combined with prompt.
     form: llm
     
   - name: image_file
@@ -138,31 +132,28 @@ parameters:
       en_US: |
         **Image-to-Video Mode**: Upload first frame image file.
         
-        ⚠️ **IMPORTANT - Choose ONE mode only**:
-        • Upload file here = Image-to-Video (File)
-        • OR use prompt above = Text-to-Video
-        • OR use binary_data_base64_str/image_url = Image-to-Video (Base64/URL)
+        ⚠️ **Image parameters are mutually exclusive**:
+        • Choose only ONE: image_file OR binary_data_base64_str OR image_url
+        • Can be combined with text prompt for better guidance
         
         Format: JPEG, PNG | Max: 4.7MB | Resolution: up to 4096×4096
       zh_Hans: |
         **图生视频模式**: 上传首帧图片文件。
         
-        ⚠️ **重要 - 只能选择一种模式**:
-        • 上传文件 = 图生视频(文件方式)
-        • 或使用上方prompt = 文生视频
-        • 或使用binary_data_base64_str/image_url = 图生视频(Base64/URL方式)
+        ⚠️ **图片参数互斥**:
+        • 只能选一种: image_file 或 binary_data_base64_str 或 image_url
+        • 可以配合文本提示词使用以获得更好的引导效果
         
         格式: JPEG、PNG | 最大: 4.7MB | 分辨率: 最高4096×4096
       pt_BR: |
         **Modo Imagem para Vídeo**: Fazer upload do arquivo de imagem do primeiro quadro.
         
-        ⚠️ **IMPORTANTE - Escolha APENAS UM modo**:
-        • Faça upload do arquivo = Imagem para Vídeo (Arquivo)
-        • OU use prompt acima = Texto para Vídeo
-        • OU use binary_data_base64_str/image_url = Imagem para Vídeo (Base64/URL)
+        ⚠️ **Parâmetros de imagem são mutuamente exclusivos**:
+        • Escolha apenas UM: image_file OU binary_data_base64_str OU image_url
+        • Pode ser combinado com prompt de texto para melhor orientação
         
         Formato: JPEG, PNG | Máximo: 4.7MB | Resolução: até 4096×4096
-    llm_description: Image-to-Video mode - Upload first frame image file. Cannot be used with prompt or other image parameters.
+    llm_description: Image-to-Video mode - Upload first frame image file. Only one image parameter allowed. Can be combined with prompt.
     form: llm
     
   - name: seed

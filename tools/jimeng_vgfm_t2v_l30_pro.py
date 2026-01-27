@@ -21,7 +21,7 @@ class JimengVGFMT2VL30ProTool(Tool):
             self.runtime.credentials.get("AccessKeySecret", "")
         )
 
-        # 参数互斥验证: prompt、binary_data_base64_str、image_url、image_file 只能选择一个
+        # 参数验证: 图片参数互斥，prompt 可以单独使用或与图片参数组合
         prompt = tool_parameters.get("prompt", "")
         binary_data_base64_str = tool_parameters.get("binary_data_base64_str", "")
         image_url = tool_parameters.get("image_url", "")
@@ -34,25 +34,25 @@ class JimengVGFMT2VL30ProTool(Tool):
             if image_file == 'variable' or image_file == '':
                 image_file = None
         
-        # 统计填写了多少个参数
-        filled_params = []
-        if prompt:
-            filled_params.append("prompt")
+        # 统计图片参数
+        image_params = []
         if binary_data_base64_str:
-            filled_params.append("binary_data_base64_str")
+            image_params.append("binary_data_base64_str")
         if image_url:
-            filled_params.append("image_url")
+            image_params.append("image_url")
         if image_file is not None:
-            filled_params.append("image_file")
+            image_params.append("image_file")
         
-        # 验证只能填写一个
-        if len(filled_params) == 0:
+        # 验证：图片参数只能选一个
+        if len(image_params) > 1:
             raise ToolProviderCredentialValidationError(
-                "必须填写以下参数之一: prompt(文本提示词)、binary_data_base64_str(Base64图片)、image_url(图片URL)、image_file(图片文件)"
+                f"图片参数只能选择一种，但您同时填写了: {', '.join(image_params)}。请只选择 binary_data_base64_str、image_url 或 image_file 之一。"
             )
-        elif len(filled_params) > 1:
+        
+        # 验证：至少需要 prompt 或一个图片参数
+        if not prompt and len(image_params) == 0:
             raise ToolProviderCredentialValidationError(
-                f"只能填写一个参数,但您填写了: {', '.join(filled_params)}。请只选择 prompt(文生视频) 或 图片参数(图生视频) 之一。"
+                "必须提供 prompt(文本提示词) 或图片参数(binary_data_base64_str/image_url/image_file)之一"
             )
 
         # 支持首帧图片输入
@@ -85,19 +85,15 @@ class JimengVGFMT2VL30ProTool(Tool):
             "aspect_ratio": tool_parameters.get("aspect_ratio", "16:9"),
         }
         
-        # 根据输入类型添加对应参数
+        # 添加 prompt（如果有）
         if prompt:
-            # 文生视频模式
             form["prompt"] = prompt
-        else:
-            # 图生视频模式
-            # 如果有首帧图片，添加到请求中
-            # 优先使用 binary_data_base64，这是最可靠的方式
-            if len(binary_data_base64) > 0:
-                form["binary_data_base64"] = binary_data_base64
-            # 只有当有完整 URL 时才添加 image_urls
-            if len(image_urls) > 0:
-                form["image_urls"] = image_urls
+        
+        # 添加图片参数（如果有）
+        if len(binary_data_base64) > 0:
+            form["binary_data_base64"] = binary_data_base64
+        if len(image_urls) > 0:
+            form["image_urls"] = image_urls
 
         # 支持多镜头叙事参数（如果API支持）
         scene_switch = tool_parameters.get("scene_switch", "")
