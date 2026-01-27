@@ -3,15 +3,11 @@ type: plugin
 author: shaoruidong
 name: volcengine_ai
 label:
-  en_US: 即梦
-  ja_JP: 即梦
-  zh_Hans: 即梦
-  pt_BR: 即梦
+  en_US: Volcengine_AI
+  zh_Hans: 即梦AI
 description:
-  en_US: 即梦 AI.
-  ja_JP: 即梦 AI.
-  zh_Hans: 即梦 AI.
-  pt_BR: 即梦 AI.
+  en_US: Volcengine AI visual models.
+  zh_Hans: 火山引擎提供的即梦AI系列模型，包括文生图、图生图、文生视频、图生视频等功能，例如 HighAesGeneralV30LZT2I、JimengVGFMT2VL30Pro 等。
 icon: icon_s_en.svg
 resource:
   memory: 268435456
